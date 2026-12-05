@@ -1,0 +1,40 @@
+# Task 4A parameters. Re-tune the HSV ranges on a bag recorded in the lab.
+# Use with:
+#   ros2 run sc1877_task4a ore_detector --ros-args \
+#     --params-file ~/ws/install/sc1877_task4a/share/sc1877_task4a/config/params.yaml
+ore_detector:
+  ros__parameters:
+    show_window: false            # browser workspace: view ~/debug_image in RViz instead
+    publish_debug_image: true
+    publish_rate: 10.0
+
+    roi: [0.0, 0.0, 1.0, 1.0]     # whole frame; shrink if tape/cables cause false hits
+    min_area_px: 60
+    max_area_px: 20000
+    min_solidity: 0.6
+
+    depth_min_m: 0.1
+    depth_max_m: 3.0
+
+    # Detections outside these limits (base_link, metres) are ignored.
+    # After the first slot, set base_z_limits to just around the arena surface.
+    base_x_limits: [-5.0, 5.0]
+    base_y_limits: [-5.0, 5.0]
+    base_z_limits: [-5.0, 5.0]
+
+    track_window: 30
+    track_gate_m: 0.04
+    track_min_hits: 8
+
+    snapshot_path: ""
+
+    hsv:                          # [H, S, V], OpenCV ranges H 0-179, S/V 0-255
+      azurite:
+        lower: [90, 70, 40]
+        upper: [130, 255, 255]
+      malachite:
+        lower: [38, 60, 35]
+        upper: [88, 255, 255]
+      vanadinite:
+        lower: [4, 110, 70]
+        upper: [24, 255, 255]
